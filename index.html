@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Engine - SaaS Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS CUSTOM PROPERTIES ========== */
+        /* Dark mode (default) */
+        html, html.dark {
+            --bg-app: #05070a;
+            --bg-card: rgba(15, 20, 25, 0.7);
+            --bg-surface: #0a0e1a;
+            --bg-surface-2: #111827;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-color-subtle: rgba(255, 255, 255, 0.08);
+            --scrollbar-track: #0a0e1a;
+            --scrollbar-thumb: #1f2937;
+            --scrollbar-thumb-hover: #374151;
+            --card-backdrop: blur(12px);
+        }
+
+        /* Light mode */
+        html.light {
+            --bg-app: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-surface: #ffffff;
+            --bg-surface-2: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-color: rgba(0, 0, 0, 0.07);
+            --border-color-subtle: rgba(0, 0, 0, 0.05);
+            --scrollbar-track: #e2e8f0;
+            --scrollbar-thumb: #94a3b8;
+            --scrollbar-thumb-hover: #64748b;
+            --card-backdrop: blur(12px);
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            margin: 0;
+            overflow-x: hidden;
+            font-weight: 500;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
+        /* ======== GLOBAL CARD / GLASS PANEL ======== */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: var(--card-backdrop);
+            border: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* ======== APP ROOT BACKGROUND ======== */
+        .app-root {
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* ======== TEXT UTILITIES THAT USE THEME VARS ======== */
+        html.light .theme-text-primary   { color: var(--text-primary) !important; }
+        html.light .theme-text-secondary { color: var(--text-secondary) !important; }
+        html.light .theme-text-muted     { color: var(--text-muted) !important; }
+
+        /* ======== LIGHT MODE — COMMON OVERRIDES ======== */
+        /* Override text-white used inside cards */
+        html.light .glass-panel .text-white      { color: var(--text-primary) !important; }
+        html.light .glass-panel .text-gray-100   { color: var(--text-primary) !important; }
+        html.light .glass-panel .text-gray-200   { color: var(--text-secondary) !important; }
+        html.light .glass-panel .text-gray-300   { color: var(--text-secondary) !important; }
+        html.light .glass-panel .text-gray-400   { color: var(--text-muted) !important; }
+        html.light .glass-panel .text-gray-500   { color: var(--text-muted) !important; }
+        html.light .glass-panel h3               { color: var(--text-primary) !important; }
+        html.light .glass-panel p                { color: var(--text-secondary) !important; }
+        html.light .glass-panel span             { color: inherit; }
+
+        /* Override borders inside cards */
+        html.light .glass-panel [class*="border-white"]   { border-color: var(--border-color) !important; }
+        html.light .glass-panel [class*="border-gray-"]   { border-color: var(--border-color-subtle) !important; }
+
+        /* Override table rows, stat rows, list items inside cards */
+        html.light .glass-panel [class*="bg-white\\/"]    { background-color: rgba(0,0,0,0.04) !important; }
+        html.light .glass-panel [class*="bg-gray-"]       { background-color: var(--bg-surface-2) !important; }
+
+        /* Main content area background */
+        html.light main { background-color: var(--bg-app) !important; }
+
+        /* ======== RECHARTS ADAPTATION ======== */
+        html.light .recharts-text { fill: var(--text-muted) !important; }
+        html.light .recharts-cartesian-grid line { stroke: rgba(0,0,0,0.08) !important; }
+        html.light .recharts-tooltip-wrapper .glass-panel { background: #fff !important; }
+
+        /* ======== LIGHT MODE — REMOVE ALL GLOW / SHADOW EFFECTS ======== */
+        html.light .text-glow-purple      { text-shadow: none !important; }
+        html.light .glow-filter           { filter: none !important; }
+        html.light .chart-glow            { filter: none !important; }
+        /* Remove drop-shadow utilities Tailwind inline classes */
+        html.light [class*="drop-shadow"] { filter: none !important; }
+
+        /* ======== LIGHT MODE — IMPROVE TEXT READABILITY ======== */
+        /* Purple/violet text → dark purple for good contrast */
+        html.light .text-purple-400,
+        html.light .text-purple-300,
+        html.light .text-violet-400 { color: #6d28d9 !important; }
+
+        /* Blue text → dark blue */
+        html.light .text-blue-400,
+        html.light .text-blue-300  { color: #1d4ed8 !important; }
+
+        /* Emerald/green text → dark green */
+        html.light .text-emerald-400,
+        html.light .text-green-400 { color: #047857 !important; }
+
+        /* Amber/yellow text → dark amber */
+        html.light .text-amber-400,
+        html.light .text-yellow-400 { color: #b45309 !important; }
+
+        /* White text outside cards (headings, large stat numbers) */
+        html.light main .text-white  { color: #0f172a !important; }
+        html.light main .text-gray-100 { color: #1e293b !important; }
+        html.light main .text-gray-200 { color: #334155 !important; }
+        html.light main .text-gray-300 { color: #475569 !important; }
+        html.light main .text-gray-400 { color: #64748b !important; }
+        html.light main .text-gray-500 { color: #94a3b8 !important; }
+
+        .text-glow-purple {
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+        }
+
+        .glow-filter {
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .chart-glow {
+            filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.5));
+        }
+
+
+        @keyframes typing {
+            from { width: 0 }
+            to   { width: 100% }
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #7c3aed;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1 }
+            50%       { opacity: 0 }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Override Tailwind's default sans font and ensure modern sans-serif feel */
+        .font-sans,
+        p,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        span,
+        button,
+        input,
+        td,
+        th {
+            font-family: "Inter", sans-serif !important;
+            letter-spacing: -0.01em;
+        }
+
+        h1,
+        h2,
+        .text-3xl,
+        .text-2xl {
+            font-weight: 800 !important;
+            letter-spacing: -0.025em;
+        }
+
+        /* ========== LIGHT MODE OVERRIDES ========== */
+        html.light body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        html.light ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+
+        html.light ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+        }
+
+        html.light ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        html.light .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Card backgrounds in light mode */
+        html.light [class*="bg-\\[#0"] {
+            background-color: #ffffff !important;
+        }
+
+        html.light [class*="bg-\\[#1"] {
+            background-color: #f8fafc !important;
+        }
+
+        /* Borders in light mode */
+        html.light [class*="border-white\\/"] {
+            border-color: rgba(0,0,0,0.08) !important;
+        }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    <script>
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            console.error("DEBUG: ", msg, url, lineNo);
+            alert("FATAL ERROR: " + msg + "\nAt: " + url + ":" + lineNo + ":" + columnNo);
+            return false;
+        };
+        window.onunhandledrejection = function(event) {
+            console.error("DEBUG REJECTION: ", event.reason);
+            alert("UNHANDLED REJECTION: " + event.reason);
+        };
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "motion": "https://esm.sh/motion@^12.29.2",
+    "motion/react": "https://esm.sh/motion@^12.29.2"
+  }
+}
+</script>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

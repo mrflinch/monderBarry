@@ -1,0 +1,71 @@
+{
+  "Scout & Sender Agents": {
+    "count": 2,
+    "sample": [
+      {
+        "Total Leads Found": 2505,
+        "Qualified Leads": 1756.5,
+        "Job Roles": "Head of partnerships",
+        "Industries": null,
+        "Funding": "Series C",
+        "Leads By Channel": "[\"Private network\",\"Seamless.ai\",\"Private Groups\",\"ZoomInfo\"]",
+        "Growth Forecast": null,
+        "Total Leads Found Percentage": "17%",
+        "Average Quality Score": "83",
+        "Conversion Rate": null,
+        "Campaign's Name": "Saturday, 21st March Campaign",
+        "Progress": "94.45109780439121",
+        "State": "Active",
+        "Sent Message": 2366,
+        "Opened": "85%",
+        "Clicks": "56%",
+        "Reply": "18%",
+        "Optimized Timing Window": "9 AM to 14 PM",
+        "Top Day": null,
+        "Weekly Volume": "Monday, Tuesday, Friday, Thursday, Wednesday",
+        "e22": 16
+      },
+      {
+        "Total Leads Found": 2505,
+        "Qualified Leads": 1769.5,
+        "Job Roles": "VP business development",
+        "Industries": null,
+        "Funding": "Corporate Venture Capital",
+        "Leads By Channel": "[\"Private databases\",\"Private Groups\",\"ZoomInfo\",\"Private network\"]",
+        "Growth Forecast": null,
+        "Total Leads Found Percentage": "8%",
+        "Average Quality Score": "83",
+        "Conversion Rate": null,
+        "Campaign's Name": "Saturday, 21st March Campaign",
+        "Progress": "94.45109780439121",
+        "State": "Paused",
+        "Sent Message": 2366,
+        "Opened": "81%",
+        "Clicks": "65%",
+        "Reply": "16%",
+        "Optimized Timing Window": "11 AM to 16 PM",
+        "Top Day": null,
+        "Weekly Volume": "Wednesday, Friday, Thursday, Tuesday, Monday",
+        "e22": 15
+      }
+    ]
+  },
+  "Follow-up": {
+    "count": 1,
+    "sample": [
+      {
+        "id": 1,
+        "personName": "Rocks",
+        "Email": "brfih@rocks.com\n",
+        "companyName": null,
+        "Score": null,
+        "Status": "Qualified",
+        "High Intent Signals": null
+      }
+    ]
+  },
+  "Booked calls": {
+    "count": 0,
+    "sample": []
+  }
+}
